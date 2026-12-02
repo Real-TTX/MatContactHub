@@ -5,7 +5,7 @@
      again. The copies belong to the person signed in: a page to read that redirects (to the sign-in: the session has ended, expired or revoked) deletes them,
      and so does js/pwa.js on a page without a session and on signing out.
    - The platform API, the directory API, the search suggestions and every change (POST) are never touched. */
-const VERSION = 'matcontacthub-v4';
+const VERSION = 'matcontacthub-v5';
 const PAGES = 'mch-pages'; // the same name in js/pwa.js, which deletes it on sign-out
 const SHELL = [
   '/offline.html', '/js/offline.js', '/js/pwa.js', '/js/util.js', '/matui/matui.css', '/matui/matui.js', '/matui/matui.boot.js', '/css/app.css', '/favicon.svg',
