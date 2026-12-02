@@ -7,7 +7,7 @@
 }
 <!DOCTYPE html>
 @* data-signed-out: js/pwa.js deletes the offline copies of the contact pages when there is no session (it ended without signing out, say) *@
-<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-signed-out="@(User.Identity?.IsAuthenticated != true)">
+<html @ClientTexts.RootAttributes() data-app="@Ui.AppId" data-look="airy" data-signed-out="@(User.Identity?.IsAuthenticated != true)">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

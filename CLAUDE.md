@@ -21,7 +21,7 @@ capability from its id (`MatCapabilities.KeyStyle`/`PrefixOf`: `contacts.directo
 copy of MatPlatform is never edited here, so MatContactHub keeps `MAT_CONTACTS_DIRECTORY_*` (decided; consumers use these names). Only a written-down entry for
 `contacts.directory` in MatDesign's `MatCapabilities` could give it other names.
 
-Stack: ASP.NET Core on **.NET 10**, C#, **Razor Pages**, EF Core + **PostgreSQL**, the **MatUi** toolkit of MatDesign (`wwwroot/matui`, release **0.12.0**, bundled
+Stack: ASP.NET Core on **.NET 10**, C#, **Razor Pages**, EF Core + **PostgreSQL**, the **MatUi** toolkit of MatDesign (`wwwroot/matui`, release **0.13.0**, bundled
 from `origin/main`: never edit by hand), plain JavaScript without a build step, `libphonenumber-csharp` for telephone numbers. Docker-first. Ports: web **7087**,
 pgAdmin 7088, local Postgres 7089; LDAP **10389** (plain + StartTLS) and **10636** (LDAPS) inside the container, mapped to 389/636 (release) or 7389/7636 (dev,
 local). UI languages: English and German (catalog in `Resources/Texts/*.json`, German with "du"). Accent: fuchsia `#b81d97` (white text 5.7:1; on dark surfaces the links are `#e98bcb`;
@@ -162,7 +162,7 @@ LDAP & apps; data source: General / Connection / Mapping / Preview / Runs; LDAP:
 parts that make no sense for the chosen type (`show-if`). Icons via `Ui.Icon` (toolkit sprite + `wwwroot/img/app-icons.svg`). Every `td` has `data-label` (an
 action cell too: `Common.Actions`). A file field is `<md-field kind="file">`, up to five exclusive choices are `<md-field kind="radios">` (`inline` in a table cell:
 the legend for the screen reader only), never written by hand (`ViewConventionTests`). Other buttons of an edit page stand in its one `<md-buttons>` row. The
-version at the foot of the menu links to `/About`. `pattern` attributes must be valid with the `v` flag.
+version at the foot of the menu links to `/About`. `pattern` attributes must be valid with the `v` flag. The look is `airy` (`data-look` on `<html>` in every layout, MatDesign rule COLOR-12).
 
 **Code**: Microsoft C# guidelines, file-scoped namespaces (the namespace follows the folder), `.editorconfig`. The business layer is static classes taking the
 context and the actor; services in DI are infrastructure only (password hashes, the person of the request, the cookie and the cache of the sessions, mail, the
