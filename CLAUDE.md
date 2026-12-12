@@ -47,7 +47,7 @@ IDENT-04 distance 0.93 to MatDrive, the nearest app). Not in MatDesign's `AppReg
     Novell.Directory.Ldap.NETStandard), `LdapHostTests` (the hosted server on a database), `LdapAccountServiceTests`, `LdapTextTests`
 - **Run / test the app: always rebuild the container** (`./scripts/redeploy.ps1`, `-Clean` for empty volumes). CSS, JS and cshtml are baked into the image.
 - **Test account (always):** `admin@example.com` / `Start12345` – the first account of a fresh stack (it becomes the administrator).
-- **Real UI tests are end to end in a browser** (Playwright with the installed Edge, `channel: 'msedge'`): every page, the console, a phone (390 px), dark mode.
+- **Real UI tests are end to end in a browser** (Playwright's own headless shell via `__launchTarget()`): every page, the console, a phone (390 px), dark mode.
 - **Testing LDAP with a real client:** the local stack publishes LDAP on `localhost:7389` and LDAPS on `localhost:7636` (release: 389/636). Create an LDAP
   account (Administration → LDAP → Accounts) with access to an address book that has LDAP on, then from a container (`host.docker.internal` is the host;
   in Git Bash put `MSYS_NO_PATHCONV=1` in front):
@@ -65,7 +65,7 @@ IDENT-04 distance 0.93 to MatDrive, the nearest app). Not in MatDesign's `AppReg
 - **Updating MatUi:** take the release of MatDesign (`origin/main`): the CSS is the parts of `src/MatUi/wwwroot/css` joined in the order of the first line of `matui.css`;
   `matui.js`, `matui.boot.js`, `matui-icons.svg` as they are. **MatPlatform:** `node tools/matplatform-copy.js ../MatContactHub/src/MatContactHub` in MatDesign –
   the tool reads MatDesign's working tree, so only run it while MatDesign is on `main` (else copy `git show origin/main:src/MatPlatform/<file>`).
-- **Logo:** `node scripts/logo.js` writes the SVGs (mark, favicon, maskable, mono, logo, logo-dark), `scripts/icons.ps1` the PNGs with Edge headless. The glyph of
+- **Logo:** `node scripts/logo.js` writes the SVGs (mark, favicon, maskable, mono, logo, logo-dark), `scripts/icons.ps1` the PNGs with Playwright's headless shell. The glyph of
   the menu is `mat-i-matcontacthub` in `wwwroot/img/app-icons.svg`. The mark is an address card with a person and a directory tree to three nodes;
   the favicon is drawn on the 16 px grid (three links instead of the tree). `docs/logo/preview.png` shows every variant.
 - Write files with the editor tools, not with shell heredocs that contain apostrophes or backslashes (Git Bash also rewrites arguments that start with `/`).

@@ -11,7 +11,7 @@
 // It also writes the glyph of the menu (24 x 24, a line icon like the toolkit's), the symbol mat-i-matcontacthub of wwwroot/img/app-icons.svg,
 // and docs/logo/preview.html, the sheet of all variants that scripts/icons.ps1 draws into docs/logo/preview.png.
 // The accent is a fuchsia #b81d97 (white text on it 5.7:1); keep it equal to Ui.Accent and wwwroot/css/app.css.
-// The PNG icons are made from these files with scripts/icons.ps1 (Edge headless).
+// The PNG icons are made from these files with scripts/icons.ps1 (Playwright's headless shell).
 //   node scripts/logo.js
 const fs = require('fs');
 const path = require('path');

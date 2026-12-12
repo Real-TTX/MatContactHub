@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Draws the PNG icons of MatContactHub from the SVG logo (scripts/logo.js writes them) with Edge headless: the PWA icons (192, 512, maskable 512),
+    Draws the PNG icons of MatContactHub from the SVG logo (scripts/logo.js writes them) with Playwright's headless shell: the PWA icons (192, 512, maskable 512),
     the apple-touch-icon (180), the favicons (32, 16), docs/logo/matcontacthub-mark-512.png and the sheet of all variants docs/logo/preview.png
     (from docs/logo/preview.html, which scripts/logo.js writes too).
 .EXAMPLE
@@ -10,8 +10,13 @@
 $root = Split-Path -Parent $PSScriptRoot
 $logo = Join-Path $root 'src/MatContactHub/wwwroot/img/logo'
 $img = Join-Path $root 'src/MatContactHub/wwwroot/img'
-$edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-if (-not $edge) { throw 'Microsoft Edge was not found.' }
+# Playwright's own headless shell, never Edge or Chrome: each of their starts with a fresh profile counts as a
+# failed Windows sign-in (ten lock the account). Install it once with: npx playwright-core install chromium-headless-shell
+$browsers = if ($env:PLAYWRIGHT_BROWSERS_PATH -and $env:PLAYWRIGHT_BROWSERS_PATH -ne '0') { $env:PLAYWRIGHT_BROWSERS_PATH } else { Join-Path $env:LOCALAPPDATA 'ms-playwright' }
+$shell = Get-ChildItem $browsers -Directory -Filter 'chromium_headless_shell-*' -ErrorAction SilentlyContinue |
+    Sort-Object { [int]($_.Name -split '-')[1] } -Descending |
+    ForEach-Object { Join-Path $_.FullName 'chrome-headless-shell-win64\chrome-headless-shell.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $shell) { throw "No Playwright headless shell under $browsers (npx playwright-core install chromium-headless-shell)." }
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "matcontacthub-icons-$([guid]::NewGuid().ToString('n'))"
 New-Item -ItemType Directory -Force $work | Out-Null
@@ -19,10 +24,10 @@ New-Item -ItemType Directory -Force $work | Out-Null
 function Shoot([string]$page, [int]$width, [int]$height, [string]$target) {
     # Edge draws the page into a png of the size of its window; the old file goes first, so the wait below waits for the new one
     Remove-Item -Force $target -ErrorAction SilentlyContinue
-    & $edge --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 "--window-size=$width,$height" "--screenshot=$target" "file:///$($page -replace '\\','/')" 2>$null | Out-Null
+    & $shell --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 "--window-size=$width,$height" "--screenshot=$target" "file:///$($page -replace '\\','/')" 2>$null | Out-Null
     $deadline = (Get-Date).AddSeconds(20)
     while (-not (Test-Path $target) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
-    if (-not (Test-Path $target)) { throw "Edge did not draw $target" }
+    if (-not (Test-Path $target)) { throw "The headless shell did not draw $target" }
     Write-Host "drew $target"
 }
 
